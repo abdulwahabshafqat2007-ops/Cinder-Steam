@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dark mode (default): black background, gold accents */
+:root,
+.dark {
+  --color-bg: 11 10 9;
+  --color-bg-alt: 22 19 17;
+  --color-bg-raised: 33 28 24;
+  --color-brass: 212 175 55;
+  --color-brass-dim: 166 134 42;
+  --color-rust: 166 75 42;
+  --color-sage: 124 143 110;
+  --color-ink: 245 237 224;
+  --color-muted: 156 140 124;
+}
+
+/* Light mode: coffee cream background, espresso brown accents */
+.light {
+  --color-bg: 243 233 218;
+  --color-bg-alt: 234 223 200;
+  --color-bg-raised: 224 208 180;
+  --color-brass: 111 78 55;
+  --color-brass-dim: 84 60 42;
+  --color-rust: 166 75 42;
+  --color-sage: 92 115 80;
+  --color-ink: 46 32 22;
+  --color-muted: 122 102 80;
+}
+
+body {
+  background-color: rgb(var(--color-bg));
+  color: rgb(var(--color-ink));
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+@layer base {
+  ::selection {
+    background-color: rgb(var(--color-brass));
+    color: rgb(var(--color-bg));
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid rgb(var(--color-brass));
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes steam-rise {
+  0% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-60px) scaleX(1.6);
+    opacity: 0;
+  }
+}
+
+.steam-wisp {
+  animation: steam-rise 4s ease-in infinite;
+  transform-origin: bottom center;
+}
